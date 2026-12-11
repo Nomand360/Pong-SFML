@@ -8,7 +8,7 @@ void Ball::createBall()
     this->ball = new sf::CircleShape();
     this->ball->setRadius(5.f);
     this->ball->setFillColor(sf::Color::White);
-    this->ball->setPosition(400.f + this->ball->getRadius(), 200.f + this->ball->getRadius());
+    this->ball->setPosition({400.f + this->ball->getRadius(), 200.f + this->ball->getRadius()});
 
 }
 

@@ -22,17 +22,17 @@ Player::~Player()
 
 const sf::FloatRect Player::getTopOfPaddie()
 {
-    return sf::FloatRect(this->player.getPosition().x, this->player.getPosition().y, this->player.getGlobalBounds().width, 15.f);
+    return sf::FloatRect({this->player.getPosition().x, this->player.getPosition().y}, {this->player.getGlobalBounds().size.x, 15.f});
 }
 
 const sf::FloatRect Player::getMidleOfOaddie()
 {
-    return sf::FloatRect(this->player.getPosition().x, this->player.getPosition().y + 15.f, this->player.getGlobalBounds().width, 45.f);
+    return sf::FloatRect({this->player.getPosition().x, this->player.getPosition().y + 15.f}, {this->player.getGlobalBounds().size.x, 45.f});
 }
 
 const sf::FloatRect Player::getBottomOfPaddie()
 {
-    return sf::FloatRect(this->player.getPosition().x, this->player.getPosition().y + 60.f, this->player.getGlobalBounds().width, 15.f);
+    return sf::FloatRect({this->player.getPosition().x, this->player.getPosition().y + 60.f}, {this->player.getGlobalBounds().size.x, 15.f});
 }
 
 void Player::checkCollision(sf::Vector2u size)
@@ -54,15 +54,15 @@ void Player::move(sf::Time delta)
 {
     switch (this->dir) {
     case Direction::Up:{
-        this->player.move(0, -1.f * (speed * delta.asSeconds()));
+        this->player.move({0, -1.f * (speed * delta.asSeconds())});
         break;
     }
     case Direction::Down:{
-        this->player.move(0, 1.f * (speed * delta.asSeconds()));
+        this->player.move({0, 1.f * (speed * delta.asSeconds())});
         break;
     }
     case Direction::None:{
-        this->player.move(0, 0);
+        this->player.move({0, 0});
         break;
     }
     }

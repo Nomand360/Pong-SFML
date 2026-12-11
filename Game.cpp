@@ -19,36 +19,36 @@ void Game::newGame()
 
 void Game::checkCollision()
 {
-    if(this->pl1.getTopOfPaddie().intersects(this->ball->getBounds())){
+    if(this->pl1.getTopOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(-static_cast<float>(rand() % 20 + 35));
-    }else if(this->pl1.getBottomOfPaddie().intersects(this->ball->getBounds())){
+    }else if(this->pl1.getBottomOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand() % 20 + 35));
-    }else if(this->pl1.getMidleOfOaddie().intersects(this->ball->getBounds())){
+    }else if(this->pl1.getMidleOfOaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand()% 30 - 15));
     }
 
-    if(this->pl2.getTopOfPaddie().intersects(this->ball->getBounds())){
+    if(this->pl2.getTopOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(-static_cast<float>(rand() % 20 + 125));
-    }else if(this->pl2.getBottomOfPaddie().intersects(this->ball->getBounds())){
+    }else if(this->pl2.getBottomOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand() % 20 + 125));
-    }else if(this->pl2.getMidleOfOaddie().intersects(this->ball->getBounds())){
+    }else if(this->pl2.getMidleOfOaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand()% 30 + 165));
     }
 }
 
 void Game::handleTnput()
 {
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)){
         this->pl1.setDirection(Direction::Up);
-    }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)){
+    }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)){
         this->pl1.setDirection(Direction::Down);
     }else{
         this->pl1.setDirection(Direction::None);
     }
 
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Up)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)){
         this->pl2.setDirection(Direction::Up);
-    }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Down)){
+    }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)){
         this->pl2.setDirection(Direction::Down);
     }else{
         this->pl2.setDirection(Direction::None);

@@ -9,7 +9,7 @@ void Window::setupWindow(const sf::Vector2u &size, const std::string title)
 
 void Window::create()
 {
-    this->window.create({this->window_size.x, this->window_size.y}, this->window_title, sf::Style::Default);
+    this->window.create(sf::VideoMode({this->window_size.x, this->window_size.y}), this->window_title, sf::Style::Default);
     this->window.setFramerateLimit(60);
 }
 
@@ -45,9 +45,8 @@ void Window::endDraw()
 
 void Window::update()
 {
-    sf::Event event;
-    while(this->window.pollEvent(event)){
-        if(event.type == sf::Event::Closed){
+    while(const std::optional event = window.pollEvent()){
+        if(event->is<sf::Event::Closed>()){
             this->destroy();
         }
     }

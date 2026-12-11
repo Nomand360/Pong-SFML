@@ -1,10 +1,10 @@
 #ifndef GAME_H
 #define GAME_H
-#include <LIBS.h>
+#include "LIBS.h"
 
-#include <Window.h>
-#include <Ball.h>
-#include <Player.h>
+#include "Window.h"
+#include "Ball.h"
+#include "Player.h"
 class Game
 {
 private:
