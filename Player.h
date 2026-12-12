@@ -16,7 +16,7 @@ public:
     ~Player();
     Direction dir;
     const sf::FloatRect getTopOfPaddie();
-    const sf::FloatRect getMidleOfOaddie();
+    const sf::FloatRect getMiddleOfPaddie();
     const sf::FloatRect getBottomOfPaddie();
     void checkCollision(sf::Vector2u size);
     void setDirection(Direction d);

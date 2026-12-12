@@ -9,16 +9,15 @@ class Game
 {
 private:
     Window window;
-    Ball *ball;
+    std::unique_ptr<Ball> ball;
     Player pl1;
     Player pl2;
     sf::Time timeStep = sf::seconds(1.f / 60.f);
 public:
     Game();
-    ~Game();
-    void newGame();
+    ~Game() = default;
     void checkCollision();
-    void handleTnput();
+    void handleInput();
     void update(sf::Time timeStep);
     void render();
     void runGame();

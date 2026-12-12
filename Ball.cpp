@@ -5,22 +5,20 @@ void Ball::createBall()
     this->ball_angle = 180.f * (PI / 180);
     this->speed_ball = 250.f;
     this->direction_ball = sf::Vector2f(std::cos(this->ball_angle), std::sin(this->ball_angle));
-    this->ball = new sf::CircleShape();
+    this->ball = std::make_shared<sf::CircleShape>();
     this->ball->setRadius(5.f);
     this->ball->setFillColor(sf::Color::White);
-    this->ball->setPosition({400.f + this->ball->getRadius(), 200.f + this->ball->getRadius()});
+    setStartPosition();
 
 }
 
 Ball::Ball()
 {
     this->createBall();
-
 }
 
 Ball::~Ball()
 {
-    this->destroyBall();
 }
 
 sf::FloatRect Ball::getBounds()
@@ -50,12 +48,7 @@ void Ball::render(sf::RenderWindow &window)
     window.draw(*this->ball);
 }
 
-void Ball::destroyBall()
-{
-    delete this->ball;
-}
-
-void Ball::update(sf::Time deltaTime)
+void Ball::update(const sf::Time &deltaTime)
 {
     this->ball->move(this->direction_ball * (this->speed_ball * deltaTime.asSeconds()));
 }
@@ -67,4 +60,8 @@ void Ball::checkCollision(sf::Vector2u size)
             (this->ball->getPosition().y < 0 && (this->direction_ball.y < 0))){
         this->direction_ball.y = -this->direction_ball.y;
     }
+}
+
+void Ball::setStartPosition() {
+    this->ball->setPosition({400.f + this->ball->getRadius(), 200.f + this->ball->getRadius()});
 }

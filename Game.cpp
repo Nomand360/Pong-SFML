@@ -3,18 +3,8 @@
 Game::Game() : window(sf::Vector2u(800, 400), "Tenis SFML"), pl1(sf::Vector2f(0.f, 0.f)), pl2(sf::Vector2f(790.f, 0.f))
 {
     srand(time(nullptr));
-    this->newGame();
+    ball = std::make_unique<Ball>();
     this->runGame();
-}
-
-Game::~Game()
-{
-
-}
-
-void Game::newGame()
-{
-    this->ball = new Ball();
 }
 
 void Game::checkCollision()
@@ -23,7 +13,7 @@ void Game::checkCollision()
         this->ball->setDirection(-static_cast<float>(rand() % 20 + 35));
     }else if(this->pl1.getBottomOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand() % 20 + 35));
-    }else if(this->pl1.getMidleOfOaddie().findIntersection(this->ball->getBounds()).has_value()){
+    }else if(this->pl1.getMiddleOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand()% 30 - 15));
     }
 
@@ -31,12 +21,12 @@ void Game::checkCollision()
         this->ball->setDirection(-static_cast<float>(rand() % 20 + 125));
     }else if(this->pl2.getBottomOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand() % 20 + 125));
-    }else if(this->pl2.getMidleOfOaddie().findIntersection(this->ball->getBounds()).has_value()){
+    }else if(this->pl2.getMiddleOfPaddie().findIntersection(this->ball->getBounds()).has_value()){
         this->ball->setDirection(static_cast<float>(rand()% 30 + 165));
     }
 }
 
-void Game::handleTnput()
+void Game::handleInput()
 {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)){
         this->pl1.setDirection(Direction::Up);
@@ -60,14 +50,13 @@ void Game::update(sf::Time timeStep)
     this->ball->update(timeStep);
     this->ball->checkCollision(this->window.getWindowSize());
 
-    this->handleTnput();
+    this->handleInput();
     this->pl1.update(timeStep, this->window.getWindowSize());
     this->pl2.update(timeStep, this->window.getWindowSize());
     this->checkCollision();
 
     if(this->ball->ballOut(this->window.getWindowSize())){
-        this->ball->destroyBall();
-        this->newGame();
+        ball->setStartPosition();
     }
 
 }

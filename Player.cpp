@@ -25,7 +25,7 @@ const sf::FloatRect Player::getTopOfPaddie()
     return sf::FloatRect({this->player.getPosition().x, this->player.getPosition().y}, {this->player.getGlobalBounds().size.x, 15.f});
 }
 
-const sf::FloatRect Player::getMidleOfOaddie()
+const sf::FloatRect Player::getMiddleOfPaddie()
 {
     return sf::FloatRect({this->player.getPosition().x, this->player.getPosition().y + 15.f}, {this->player.getGlobalBounds().size.x, 45.f});
 }
