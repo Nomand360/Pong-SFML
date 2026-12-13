@@ -22,6 +22,7 @@ public:
     void update(const sf::Time &deltaTime);
     void checkCollision(sf::Vector2u size);
     void setStartPosition();
+    void setStartBallSpeed();
 };
 
 #endif // BALL_H

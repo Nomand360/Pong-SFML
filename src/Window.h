@@ -6,14 +6,14 @@ class Window
 {
 private:
     sf::RenderWindow window;
-    sf::Vector2u window_size;
-    std::string window_title;
-    void setupWindow(const sf::Vector2u &size, const std::string title);
+    sf::Vector2u _window_size;
+    std::string _window_title;
+    void setupWindow(const sf::Vector2u &size, const std::string &title);
     void create();
     void destroy();
 public:
     Window();
-    Window(const sf::Vector2u &size, const std::string title);
+    Window(const sf::Vector2u &size, const std::string &title);
     ~Window();
     void beginDraw();
     void endDraw();
