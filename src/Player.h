@@ -8,7 +8,9 @@ class Player
 {
 private:
     float speed;
-    sf::RectangleShape player;
+    // sf::RectangleShape player;
+    sf::Texture txt;
+    std::shared_ptr<sf::Sprite> player;
     void initPlayer(sf::Vector2f pos);
     
 public:

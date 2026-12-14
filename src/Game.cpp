@@ -4,6 +4,10 @@ Game::Game() : window(sf::Vector2u(800, 400), "Tenis SFML"), pl1(sf::Vector2f(0.
 {
     srand(time(nullptr));
     ball = std::make_unique<Ball>();
+    auto res = txt.loadFromFile("res/PongFieldHorizontal.png", false, sf::IntRect({0,0}, {800, 400}));
+    if (res) {
+        field = std::make_shared<sf::Sprite>(txt);
+    }
     runGame();
 }
 
@@ -37,7 +41,7 @@ void Game::handleInput()
     }
 
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)){
-        pl2.setDirection(Direction::Up);
+        pl2.setDirection(Direction::Up); 
     }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)){
         pl2.setDirection(Direction::Down);
     }else{
@@ -65,6 +69,7 @@ void Game::update(sf::Time timeStep)
 void Game::render()
 {
     window.beginDraw();
+    window.draw(*field);
     ball->render(*window.getRenderWindow());
     pl1.render(*window.getRenderWindow());
     pl2.render(*window.getRenderWindow());

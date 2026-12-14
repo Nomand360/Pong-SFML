@@ -5,10 +5,12 @@ void Ball::createBall()
 {
     setStartBallSpeed();
     ball = std::make_shared<sf::CircleShape>();
+    auto res = txt.loadFromFile("res/Ball.png", false, sf::IntRect({0,0}, {10, 10}));
+    if (res) {
+        ball->setTexture(&txt);
+    }
     ball->setRadius(5.f);
-    ball->setFillColor(sf::Color::White);
     setStartPosition();
-
 }
 
 Ball::Ball()

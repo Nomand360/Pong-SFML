@@ -13,6 +13,8 @@ private:
     Player pl1;
     Player pl2;
     sf::Time timeStep = sf::seconds(1.f / 60.f);
+    sf::Texture txt;
+    std::shared_ptr<sf::Sprite> field;
 public:
     Game();
     ~Game() = default;

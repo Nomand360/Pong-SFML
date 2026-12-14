@@ -8,6 +8,7 @@ class Ball
 private:
     const float PI = 3.1415926f;
     std::shared_ptr<sf::CircleShape> ball;
+    sf::Texture txt;
     float speed_ball;
     float ball_angle;
     sf::Vector2f direction_ball;
